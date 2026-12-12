@@ -12,7 +12,7 @@
     "lint:prettier": "prettier . --write"
   },
   "dependencies": {
-    "astro": "^5.10.0"
+    "astro": "^7.3.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
