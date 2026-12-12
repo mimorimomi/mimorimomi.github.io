@@ -24,8 +24,8 @@ jobs:
         uses: withastro/action@v3
         with:
           # path: . # リポジトリ内のAstroプロジェクトのルートロケーション。（オプション）
-          node-version: 22.12.0
-          package-manager: pnpm@9.15.0
+          node-version: 26.15.0
+          package-manager: pnpm@10.34.10
 
   deploy:
     needs: build
