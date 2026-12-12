@@ -2,8 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 
-const readBooks = await getCollection("books/read");
-const unreadBooks = await getCollection("books/unread");
+const readBooks = await getCollection("readBooks");
+const unreadBooks = await getCollection("unreadBooks");
 
 const title = "本の記録（工事中）";
 ---

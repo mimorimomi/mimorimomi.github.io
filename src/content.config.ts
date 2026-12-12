@@ -1,7 +1,9 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const readBooks = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/books/read" }),
   schema: z.object({
     author: z.string(),
     finishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, {
@@ -9,21 +11,21 @@ const readBooks = defineCollection({
     }),
     isbn: z.string(),
     title: z.string(),
-    url: z.string().url(),
+    url: z.url(),
   }),
 });
 
 const unreadBooks = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/books/unread" }),
   schema: z.object({
     author: z.string(),
     isbn: z.string(),
     title: z.string(),
-    url: z.string().url(),
+    url: z.url(),
   }),
 });
 
 export const collections = {
-  "books/read": readBooks,
-  "books/unread": unreadBooks,
+  readBooks,
+  unreadBooks,
 };
