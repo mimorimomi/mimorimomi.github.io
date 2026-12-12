@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Article from "../conponents/Article.astro";
+import { getCollection } from "astro:content";
+
+const articles = await getCollection("articles");
+const title = "記事";
+---
+
+<Layout title={title}>
+  <h1 class="text-4xl">{title}</h1>
+  <ul class="grid gap-y-4">
+    {articles.map((article) => (
+      <Article id={article.id} title={article.data.title} />
+    ))}
+  </ul>
+</Layout>

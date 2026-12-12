@@ -2,8 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import IdLogo from "../assets/id.svg?raw";
 import Avatar from "../assets/avatar.png";
+import { getCollection } from "astro:content";
 
 const title = "@mimorimomi";
+const articles = (await getCollection("articles"))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
+  .slice(0, 3);
 ---
 
 <Layout title={title}>
@@ -36,6 +40,21 @@ const title = "@mimorimomi";
       </p>
     </div>
     <hr />
+    <section class="grid gap-y-8">
+      <h2>
+        <a href="/articles/">記事</a>
+      </h2>
+      <ul class="grid gap-y-4">
+        {articles.map((article) => (
+          <li>
+            <time datetime={article.data.publishedAt}>
+              {article.data.publishedAt.replaceAll("-", "/")}
+            </time>
+            <a href={`/articles/${article.id}/`}>{article.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
     <section class="grid gap-y-8">
       <h2>書いたもの</h2>
       <ul class="grid gap-y-4">
