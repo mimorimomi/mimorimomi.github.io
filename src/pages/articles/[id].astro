@@ -16,11 +16,12 @@ const { Content } = await render(article);
 ---
 
 <Layout title={article.data.title}>
-  <article>
+  <article class="grid gap-y-16">
     <header>
-      <h1 class="text-4xl">{article.data.title}</h1>
+      <h1 class="text-3xl text-center">{article.data.title}</h1>
     </header>
-    <main class="mt-8 grid gap-y-4">
+    <hr />
+    <main class="grid gap-y-8">
       <Content />
     </main>
   </article>
